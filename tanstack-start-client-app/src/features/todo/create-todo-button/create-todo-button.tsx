@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { EditTodoItem } from '../edit-todo-item/edit-todo-item'
 import { getTestId } from '@/utils/test-ids'
 import { Button } from '@/components/button/button'
+import { EditTodoItem } from '../edit-todo-item/edit-todo-item'
 
 type Props = {
   onCreate: (data: { description: string }) => Promise<void>

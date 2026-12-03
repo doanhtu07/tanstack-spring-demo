@@ -1,13 +1,13 @@
 import { Controller, useForm } from 'react-hook-form'
 import { useEffect, useRef, useState } from 'react'
+import { getTestId } from '@/utils/test-ids'
+import { Input } from '@/components/input/input'
 import { SigninForm } from '../../signin/signin-form/signin-form'
 import styles from './signup-form.module.css'
 import { defaultFormData, getFormState } from './utils/form-state'
 import { validateConfirmPassword } from './utils/field-validators'
 import { PasswordWatcher } from './watchers/password-watcher'
 import type { SignupFormMonitorChangeFn } from './types'
-import { getTestId } from '@/utils/test-ids'
-import { Input } from '@/components/input/input'
 
 type Props = {
   monitorChange?: SignupFormMonitorChangeFn

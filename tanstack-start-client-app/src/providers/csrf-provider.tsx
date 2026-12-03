@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
-import type { PropsWithChildren } from 'react'
 import { getCsrfInit } from '@/orval/csrf-controller'
+import type { PropsWithChildren } from 'react'
 
 type CsrfProviderProps = PropsWithChildren
 

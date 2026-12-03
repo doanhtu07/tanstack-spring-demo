@@ -1,12 +1,12 @@
 import { makeAutoObservable } from 'mobx'
-import type { QueryClient } from '@tanstack/react-query'
-import type { AnyRouter } from '@tanstack/react-router'
 import {
   getGetCurrentUserQueryKey,
   postSignin,
   postSignout,
   postSignup,
 } from '@/orval/auth-controller'
+import type { QueryClient } from '@tanstack/react-query'
+import type { AnyRouter } from '@tanstack/react-router'
 
 export class AuthStore {
   constructor() {

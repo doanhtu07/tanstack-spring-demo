@@ -1,9 +1,9 @@
 import z from 'zod'
 import { FetchError } from '@electric-sql/client'
+import { getBaseUrl } from '@/api/utils'
 import { authenticatedFetch } from '../api/fetch'
 import type { ShapeOptions } from '.'
 import type { TodoResponse } from '@/orval/openAPIDefinition.schemas'
-import { getBaseUrl } from '@/api/utils'
 
 // Inspect `electric-schema` header when calling Electric API in backend
 export const TodoShapeSchema = z.object({

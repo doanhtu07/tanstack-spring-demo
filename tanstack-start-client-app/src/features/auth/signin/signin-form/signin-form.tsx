@@ -1,11 +1,11 @@
 import { Controller, useForm } from 'react-hook-form'
 import { useEffect, useRef } from 'react'
+import { getTestId } from '@/utils/test-ids'
+import { Input } from '@/components/input/input'
 import styles from './signin-form.module.css'
 import { defaultFormData, getFormState } from './utils/form-state'
 import { validateEmail, validatePassword } from './utils/field-validators'
 import type { SigninFormMonitorChangeFn } from './types'
-import { getTestId } from '@/utils/test-ids'
-import { Input } from '@/components/input/input'
 
 type Props = {
   isSignup: boolean

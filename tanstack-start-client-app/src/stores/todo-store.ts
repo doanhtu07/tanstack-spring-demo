@@ -1,11 +1,11 @@
 import { makeAutoObservable } from 'mobx'
-import type { QueryClient } from '@tanstack/react-query'
 import {
   deleteTodoRemove,
   getGetTodoListQueryKey,
   postTodoAdd,
   putTodoUpdate,
 } from '@/orval/todo-controller'
+import type { QueryClient } from '@tanstack/react-query'
 
 export class TodoStore {
   constructor() {

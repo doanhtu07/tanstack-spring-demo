@@ -1,7 +1,7 @@
 import { useState } from 'react'
+import { getTestId } from '@/utils/test-ids'
 import { EditTodoItem } from '../edit-todo-item/edit-todo-item'
 import { ViewTodoItem } from '../view-todo-item/view-todo-item'
-import { getTestId } from '@/utils/test-ids'
 
 type Props = {
   description: string

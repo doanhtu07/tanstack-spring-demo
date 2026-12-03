@@ -9,52 +9,52 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as UnauthenticatedRouteRouteImport } from './routes/_unauthenticated/route'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ServerProxySplatRouteImport } from './routes/server-proxy/$'
-import { Route as ApiHeartbeatRouteImport } from './routes/api/heartbeat'
-import { Route as UnauthenticatedSignupRouteImport } from './routes/_unauthenticated/signup'
-import { Route as UnauthenticatedSigninRouteImport } from './routes/_unauthenticated/signin'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as UnauthenticatedRouteRouteImport } from './routes/_unauthenticated/route'
 import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/app'
+import { Route as UnauthenticatedSigninRouteImport } from './routes/_unauthenticated/signin'
+import { Route as UnauthenticatedSignupRouteImport } from './routes/_unauthenticated/signup'
+import { Route as ApiHeartbeatRouteImport } from './routes/api/heartbeat'
+import { Route as ServerProxySplatRouteImport } from './routes/server-proxy/$'
 
-const UnauthenticatedRouteRoute = UnauthenticatedRouteRouteImport.update({
-  id: '/_unauthenticated',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const UnauthenticatedRouteRoute = UnauthenticatedRouteRouteImport.update({
+  id: '/_unauthenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ServerProxySplatRoute = ServerProxySplatRouteImport.update({
-  id: '/server-proxy/$',
-  path: '/server-proxy/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiHeartbeatRoute = ApiHeartbeatRouteImport.update({
-  id: '/api/heartbeat',
-  path: '/api/heartbeat',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const UnauthenticatedSignupRoute = UnauthenticatedSignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
-  getParentRoute: () => UnauthenticatedRouteRoute,
+const AuthenticatedAppRoute = AuthenticatedAppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const UnauthenticatedSigninRoute = UnauthenticatedSigninRouteImport.update({
   id: '/signin',
   path: '/signin',
   getParentRoute: () => UnauthenticatedRouteRoute,
 } as any)
-const AuthenticatedAppRoute = AuthenticatedAppRouteImport.update({
-  id: '/app',
-  path: '/app',
-  getParentRoute: () => AuthenticatedRouteRoute,
+const UnauthenticatedSignupRoute = UnauthenticatedSignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => UnauthenticatedRouteRoute,
+} as any)
+const ApiHeartbeatRoute = ApiHeartbeatRouteImport.update({
+  id: '/api/heartbeat',
+  path: '/api/heartbeat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServerProxySplatRoute = ServerProxySplatRouteImport.update({
+  id: '/server-proxy/$',
+  path: '/server-proxy/$',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -87,20 +87,10 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
-    | '/app'
-    | '/signin'
-    | '/signup'
-    | '/api/heartbeat'
-    | '/server-proxy/$'
+    '/' | '/app' | '/signin' | '/signup' | '/api/heartbeat' | '/server-proxy/$'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
-    | '/app'
-    | '/signin'
-    | '/signup'
-    | '/api/heartbeat'
-    | '/server-proxy/$'
+    '/' | '/app' | '/signin' | '/signup' | '/api/heartbeat' | '/server-proxy/$'
   id:
     | '__root__'
     | '/'
@@ -123,11 +113,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/_unauthenticated': {
-      id: '/_unauthenticated'
-      path: ''
+    '/': {
+      id: '/'
+      path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof UnauthenticatedRouteRouteImport
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -137,33 +127,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
+    '/_unauthenticated': {
+      id: '/_unauthenticated'
+      path: ''
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+      preLoaderRoute: typeof UnauthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/server-proxy/$': {
-      id: '/server-proxy/$'
-      path: '/server-proxy/$'
-      fullPath: '/server-proxy/$'
-      preLoaderRoute: typeof ServerProxySplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/heartbeat': {
-      id: '/api/heartbeat'
-      path: '/api/heartbeat'
-      fullPath: '/api/heartbeat'
-      preLoaderRoute: typeof ApiHeartbeatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_unauthenticated/signup': {
-      id: '/_unauthenticated/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof UnauthenticatedSignupRouteImport
-      parentRoute: typeof UnauthenticatedRouteRoute
+    '/_authenticated/app': {
+      id: '/_authenticated/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AuthenticatedAppRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_unauthenticated/signin': {
       id: '/_unauthenticated/signin'
@@ -172,12 +148,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UnauthenticatedSigninRouteImport
       parentRoute: typeof UnauthenticatedRouteRoute
     }
-    '/_authenticated/app': {
-      id: '/_authenticated/app'
-      path: '/app'
-      fullPath: '/app'
-      preLoaderRoute: typeof AuthenticatedAppRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/_unauthenticated/signup': {
+      id: '/_unauthenticated/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof UnauthenticatedSignupRouteImport
+      parentRoute: typeof UnauthenticatedRouteRoute
+    }
+    '/api/heartbeat': {
+      id: '/api/heartbeat'
+      path: '/api/heartbeat'
+      fullPath: '/api/heartbeat'
+      preLoaderRoute: typeof ApiHeartbeatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/server-proxy/$': {
+      id: '/server-proxy/$'
+      path: '/server-proxy/$'
+      fullPath: '/server-proxy/$'
+      preLoaderRoute: typeof ServerProxySplatRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }

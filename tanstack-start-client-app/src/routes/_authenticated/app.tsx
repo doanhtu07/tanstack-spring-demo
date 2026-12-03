@@ -3,7 +3,6 @@ import { observer } from 'mobx-react-lite'
 import { useQueryClient } from '@tanstack/react-query'
 import { useShape } from '@electric-sql/react'
 import { useMemo, useState } from 'react'
-import type { TodoResponse } from '@/orval/openAPIDefinition.schemas'
 import styles from '@/styles/app.module.css'
 import { getTestId } from '@/utils/test-ids'
 import { Navbar } from '@/features/navbar/navbar'
@@ -14,6 +13,7 @@ import {
   TodoResponseSchema,
   getTodoShapeStream,
 } from '@/electric-shapes/todo-shape'
+import type { TodoResponse } from '@/orval/openAPIDefinition.schemas'
 
 const TEST_ID_ROOT = 'app'
 

@@ -1,7 +1,7 @@
-import styles from './input.module.css'
-import type { InputHTMLAttributes } from 'react'
 import { getTestId } from '@/utils/test-ids'
 import { cn } from '@/utils/tailwind-merge'
+import styles from './input.module.css'
+import type { InputHTMLAttributes } from 'react'
 
 type Props = {
   inputProps?: InputHTMLAttributes<HTMLInputElement>

@@ -1,6 +1,6 @@
 import axios from 'axios'
-import type { AxiosRequestConfig } from 'axios'
 import { getBaseUrl } from '@/api/utils'
+import type { AxiosRequestConfig } from 'axios'
 
 // Create an instance with defaults
 export const axiosApiInstance = axios.create({

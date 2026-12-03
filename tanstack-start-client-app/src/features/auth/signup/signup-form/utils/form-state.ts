@@ -1,3 +1,4 @@
+import { defaultFormData as defaultSigninFormData } from '@/features/auth/signin/signin-form/utils/form-state'
 import { validateConfirmPassword } from './field-validators'
 import type {
   SignupFormData,
@@ -6,7 +7,6 @@ import type {
   SignupFormTouched,
 } from '../types'
 import type { EventType, FormState, InternalFieldName } from 'react-hook-form'
-import { defaultFormData as defaultSigninFormData } from '@/features/auth/signin/signin-form/utils/form-state'
 
 export const defaultFormData: SignupFormData = {
   signinForm: {

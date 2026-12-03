@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import styles from './view-todo-item.module.css'
 import { getTestId } from '@/utils/test-ids'
 import { Button } from '@/components/button/button'
+import styles from './view-todo-item.module.css'
 
 type Props = {
   description: string

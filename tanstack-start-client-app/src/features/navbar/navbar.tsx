@@ -1,9 +1,6 @@
 import { observer } from 'mobx-react-lite'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useRouter } from '@tanstack/react-router'
-import { CustomLink } from '../../components/custom-link/custom-link'
-import styles from './navbar.module.css'
-import type { CurrentUserResponse } from '@/orval/openAPIDefinition.schemas'
 import { getTestId } from '@/utils/test-ids'
 import { useStore } from '@/providers/store-provider'
 import {
@@ -13,6 +10,9 @@ import {
 import { Divider } from '@/components/divider/divider'
 import { Button } from '@/components/button/button'
 import { useTheme } from '@/providers/theme-provider'
+import { CustomLink } from '../../components/custom-link/custom-link'
+import styles from './navbar.module.css'
+import type { CurrentUserResponse } from '@/orval/openAPIDefinition.schemas'
 
 // Aggregation of query keys used in Navbar feature -> easy to bulk refresh
 export const featureNavbarQueryKeys = {

@@ -1,9 +1,9 @@
 import { Link } from '@tanstack/react-router'
+import { cn } from '@/utils/tailwind-merge'
+import { getTestId } from '@/utils/test-ids'
 import styles from './custom-link.module.css'
 import type { LinkComponentProps } from '@tanstack/react-router'
 import type { PropsWithChildren } from 'react'
-import { cn } from '@/utils/tailwind-merge'
-import { getTestId } from '@/utils/test-ids'
 
 type Props = PropsWithChildren &
   LinkComponentProps & {

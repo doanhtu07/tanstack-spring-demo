@@ -1,6 +1,6 @@
 import { createContext, useContext, useState } from 'react'
-import type { PropsWithChildren } from 'react'
 import { RootStore } from '@/stores/root-store'
+import type { PropsWithChildren } from 'react'
 
 type StoreProviderProps = PropsWithChildren
 
