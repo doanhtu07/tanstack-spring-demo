@@ -41,7 +41,7 @@
     "react-hook-form": "^7.92.0",
     "react-i18next": "^18.0.3",
     "srvx": "^1.0.8",
-    "tailwind-merge": "^3.7.2",
+    "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.5",
     "zod": "^4.6.7"
   },
